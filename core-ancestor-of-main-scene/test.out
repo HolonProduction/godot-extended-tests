@@ -1,0 +1,14 @@
+$godot$ --path $dir$ --headless --no-header --quit
+---------------------------------------
+_init(): root.is_ancestor_of(self) == false
+_init(): self.is_ancestor_of(root) == false
+NOTIFICATION_PARENTED: root.is_ancestor_of(self) == true
+NOTIFICATION_PARENTED: self.is_ancestor_of(root) == false
+_enter_tree(): root.is_ancestor_of(self) == true
+_enter_tree(): self.is_ancestor_of(root) == false
+_exit_tree(): root.is_ancestor_of(self) == true
+_exit_tree(): self.is_ancestor_of(root) == false
+NOTIFICATION_PREDELETE: root.is_ancestor_of(self) == true
+NOTIFICATION_PREDELETE: self.is_ancestor_of(root) == false
+NOTIFICATION_UNPARENTED: root.is_ancestor_of(self) == true
+NOTIFICATION_UNPARENTED: self.is_ancestor_of(root) == false

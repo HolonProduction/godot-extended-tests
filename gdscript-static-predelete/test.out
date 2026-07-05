@@ -1,0 +1,3 @@
+$godot$ --path $dir$ --headless --no-header --quit
+---------------------------------------
+Main Scene Script: NOTIFICATION_PREDELETE received
