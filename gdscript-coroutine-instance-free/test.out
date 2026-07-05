@@ -1,0 +1,5 @@
+$godot$ --path $dir$ --headless --no-header --quit
+---------------------------------------
+Coroutine started
+Coroutine resumed
+Coroutine started

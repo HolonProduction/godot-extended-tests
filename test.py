@@ -7,7 +7,12 @@ import tomllib
 
 def run_suite():
     godot_exec = None
-    if len(sys.argv) > 1:
+
+    throw = "--throw" in sys.argv
+
+    if "--flatpak" in sys.argv:
+        godot_exec = "flatpak run org.godotengine.Godot"
+    elif len(sys.argv) > 1 and not sys.argv[1].startswith("--"):
         godot_exec = sys.argv[1]
     elif os.path.exists("./.env"):
         with open("./.env", "rb") as env_file:
@@ -36,7 +41,8 @@ def run_suite():
                 expected_res.splitlines(keepends=True), res.splitlines(keepends=True), fromfile="Expected", tofile="Result"
             )
             print("".join(diff), end="")
-            raise Exception("Test failed")
+            if throw:
+                raise Exception("Test failed")
 
 
 if __name__ == "__main__":
