@@ -1,3 +1,6 @@
 $godot$ --path $dir$ --headless --no-header --quit
 ---------------------------------------
-Main Scene Script: NOTIFICATION_PREDELETE received
+NOTIFICATION_PREDELETE: Cyclic Script
+NOTIFICATION_PREDELETE: Main Scene Script
+NOTIFICATION_PREDELETE: Inner Class
+NOTIFICATION_PREDELETE: Preloaded Script

@@ -9,6 +9,12 @@ class StaticValue:
 	func _notification(what: int) -> void:
 		match what:
 			NOTIFICATION_PREDELETE:
-				print(name + ": NOTIFICATION_PREDELETE received")
+				print("NOTIFICATION_PREDELETE: " + name)
 
 static var variable := StaticValue.new("Main Scene Script")
+
+class InnerClass:
+	static var variable := StaticValue.new("Inner Class")
+
+const AnotherScript = preload("res://another_script.gd")
+const ACyclicScript = preload("res://a_cyclic_script.gd")
