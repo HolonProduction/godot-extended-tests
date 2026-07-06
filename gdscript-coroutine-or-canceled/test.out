@@ -1,0 +1,8 @@
+$godot$ --path $dir$ --headless --no-header --quit
+---------------------------------------
+c1 pre
+emit b
+c1 post
+c1 pre
+cancel a
+c1 post
