@@ -1,0 +1,6 @@
+$godot$ --path $dir$ --headless --no-header --quit
+---------------------------------------
+NOTIFICATION_PREDELETE
+next
+NOTIFICATION_PREDELETE
+end
