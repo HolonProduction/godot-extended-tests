@@ -5,10 +5,11 @@ import difflib
 import sys
 import tomllib
 
-def run_suite():
+def run_suite() -> int:
     godot_exec = None
 
     throw = "--throw" in sys.argv
+    failed = False
 
     if "--flatpak" in sys.argv:
         godot_exec = "flatpak run org.godotengine.Godot"
@@ -21,7 +22,7 @@ def run_suite():
     if not godot_exec:
         raise ValueError("No Godot executable specified. Pass one via the first cmd arg, or create a .env file with godot_exec=<...>")
 
-    for test_file in glob.glob("./*/test.out"):
+    for test_file in glob.glob("./projects/*/test.out"):
         test_dir = os.path.dirname(test_file)
         with open(test_file, "r") as file:
             lines = file.readlines()
@@ -41,9 +42,12 @@ def run_suite():
                 expected_res.splitlines(keepends=True), res.splitlines(keepends=True), fromfile="Expected", tofile="Result"
             )
             print("".join(diff), end="")
+            failed = True
             if throw:
                 raise Exception("Test failed")
+    
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    run_suite()
+    sys.exit(run_suite())

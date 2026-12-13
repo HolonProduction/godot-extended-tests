@@ -1,0 +1,15 @@
+query($owner: String!, $name: String!, $ref: String!) {
+  repository(owner: $owner, name: $name) {
+    ref(qualifiedName: $ref) {
+      target { 
+        ... on Commit { 
+          checkSuites(first: 1) { 
+            nodes { 
+              workflowRun { databaseId }
+            }
+          }
+        }
+      }
+    }
+  }
+}

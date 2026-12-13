@@ -1,0 +1,47 @@
+name: Test upstream
+
+env:
+  OWNER: godotengine
+  REPO: godot
+  REF: refs/heads/master
+  ARTIFACT_NAME: linux-editor-mono
+  ARTIFACT_EXEC: godot.linuxbsd.editor.x86_64.mono
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "main"
+  schedule:
+    - cron: 22 3 * * MON
+      timezone: "Europe/Berlin"
+
+jobs:
+  test-master:
+    name: Test master
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Obtain run id
+        id: run-id
+        run: |
+          RES="$(gh api graphql -F query=@.github/workflows/query.graphql -F owner=$OWNER -F name=$REPO -F ref=$REF)"
+          RES="$(echo "$RES" | jq  ".data.repository.ref.target.checkSuites.nodes[0].workflowRun.databaseId")"
+          echo "id=$RES" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download artifact
+        uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ env.OWNER }}/${{ env.REPO }}
+          run-id: ${{ steps.run-id.outputs.id }}
+          name: ${{ env.ARTIFACT_NAME }}
+      - name: Make executable
+        run: chmod +x ./$ARTIFACT_EXEC
+      - name: Run tests
+        run: python test.py ./$ARTIFACT_EXEC
+
+permissions:
+  contents: read
